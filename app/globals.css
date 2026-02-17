@@ -140,3 +140,454 @@ body {
 .dark .watermark-bg {
   background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
 }
+
+/* ========================================
+   TipTap Rich Text Editor Styles
+   !important is needed to override Tailwind v4
+   preflight resets (font-size: inherit, list-style: none)
+   ======================================== */
+.tiptap {
+  outline: none;
+  color: #e2e8f0;
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.tiptap>*+* {
+  margin-top: 0.75em;
+}
+
+/* Headings */
+.tiptap h2 {
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+  color: #f1f5f9;
+  line-height: 1.3 !important;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.3em;
+}
+
+.tiptap h3 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  color: #f1f5f9;
+  line-height: 1.4 !important;
+  margin-top: 1.25em;
+  margin-bottom: 0.4em;
+}
+
+.tiptap h4 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #e2e8f0;
+  line-height: 1.4 !important;
+  margin-top: 1em;
+  margin-bottom: 0.3em;
+}
+
+/* Paragraphs */
+.tiptap p {
+  margin: 0.5em 0;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  color: #475569;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Lists — !important overrides Tailwind preflight list-style:none */
+.tiptap ul {
+  list-style-type: disc !important;
+  padding-left: 1.5em !important;
+  margin: 0.5em 0 !important;
+}
+
+.tiptap ol {
+  list-style-type: decimal !important;
+  padding-left: 1.5em !important;
+  margin: 0.5em 0 !important;
+}
+
+.tiptap li {
+  margin: 0.25em 0;
+  display: list-item !important;
+}
+
+.tiptap li p {
+  margin: 0;
+}
+
+.tiptap ul ul,
+.tiptap ol ol,
+.tiptap ul ol,
+.tiptap ol ul {
+  margin: 0.25em 0 !important;
+}
+
+/* Nested list styles */
+.tiptap ul ul {
+  list-style-type: circle !important;
+}
+
+.tiptap ul ul ul {
+  list-style-type: square !important;
+}
+
+/* Blockquote */
+.tiptap blockquote {
+  border-left: 3px solid #ef4444 !important;
+  margin: 1em 0;
+  color: #94a3b8;
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.75em 1em !important;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* Code */
+.tiptap code {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f472b6;
+  padding: 0.15em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.tiptap pre {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 0.5rem;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.tiptap pre code {
+  background: none;
+  color: #e2e8f0;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+/* Links */
+.tiptap a {
+  color: #60a5fa;
+  text-decoration: underline !important;
+  cursor: pointer;
+}
+
+.tiptap a:hover {
+  color: #93c5fd;
+}
+
+/* Horizontal Rule */
+.tiptap hr {
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  margin: 1.5em 0;
+}
+
+/* Bold, Italic, Underline, Strike */
+.tiptap strong {
+  font-weight: 700 !important;
+  color: #f8fafc;
+}
+
+.tiptap em {
+  font-style: italic !important;
+}
+
+.tiptap u {
+  text-decoration: underline !important;
+}
+
+.tiptap s {
+  text-decoration: line-through !important;
+  color: #64748b;
+}
+
+/* Images */
+.tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 1em 0;
+}
+
+/* Image resize handles from tiptap-extension-resize-image */
+.tiptap .image-resizer {
+  display: inline-flex;
+  position: relative;
+  flex-grow: 0;
+  cursor: default;
+}
+
+.tiptap .image-resizer .resize-trigger {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: #ef4444;
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: nwse-resize;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tiptap .image-resizer:hover .resize-trigger {
+  opacity: 1;
+}
+
+/* Selected image state */
+.tiptap img.ProseMirror-selectednode {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Text alignment */
+.tiptap [style*="text-align: center"] {
+  text-align: center !important;
+}
+
+.tiptap [style*="text-align: right"] {
+  text-align: right !important;
+}
+
+.tiptap [style*="text-align: left"] {
+  text-align: left !important;
+}
+
+/* ========================================
+   Public Blog Content Styles
+   Applied to rendered blog post HTML content
+   Supports both light and dark modes
+   ======================================== */
+.blog-content {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #374151;
+}
+
+.dark .blog-content {
+  color: #d1d5db;
+}
+
+.blog-content>*+* {
+  margin-top: 1em;
+}
+
+/* Headings */
+.blog-content h2 {
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #111827;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.dark .blog-content h2 {
+  color: #f9fafb;
+  border-bottom-color: #374151;
+}
+
+.blog-content h3 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: #111827;
+  margin-top: 1.5em;
+  margin-bottom: 0.4em;
+}
+
+.dark .blog-content h3 {
+  color: #f3f4f6;
+}
+
+.blog-content h4 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: #1f2937;
+  margin-top: 1.25em;
+  margin-bottom: 0.3em;
+}
+
+.dark .blog-content h4 {
+  color: #e5e7eb;
+}
+
+/* Paragraphs */
+.blog-content p {
+  margin: 0.75em 0;
+}
+
+/* Lists */
+.blog-content ul {
+  list-style-type: disc !important;
+  padding-left: 1.75em !important;
+  margin: 0.75em 0 !important;
+}
+
+.blog-content ol {
+  list-style-type: decimal !important;
+  padding-left: 1.75em !important;
+  margin: 0.75em 0 !important;
+}
+
+.blog-content li {
+  margin: 0.35em 0;
+  display: list-item !important;
+}
+
+.blog-content li p {
+  margin: 0;
+}
+
+.blog-content ul ul {
+  list-style-type: circle !important;
+  margin: 0.25em 0 !important;
+}
+
+.blog-content ul ul ul {
+  list-style-type: square !important;
+}
+
+.blog-content ol ol {
+  list-style-type: lower-alpha !important;
+  margin: 0.25em 0 !important;
+}
+
+/* Blockquote */
+.blog-content blockquote {
+  border-left: 4px solid #d4111b !important;
+  padding: 0.75em 1.25em !important;
+  margin: 1.25em 0;
+  background: #fef2f2;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #4b5563;
+  font-style: italic;
+}
+
+.dark .blog-content blockquote {
+  background: rgba(212, 17, 27, 0.08);
+  color: #9ca3af;
+}
+
+/* Code */
+.blog-content code {
+  background: #f3f4f6;
+  color: #dc2626;
+  padding: 0.15em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+.dark .blog-content code {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f472b6;
+}
+
+.blog-content pre {
+  background: #1f2937;
+  color: #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1.25em;
+  overflow-x: auto;
+  margin: 1.25em 0;
+}
+
+.blog-content pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+/* Links */
+.blog-content a {
+  color: #d4111b;
+  text-decoration: underline !important;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.blog-content a:hover {
+  color: #a30d15;
+}
+
+.dark .blog-content a {
+  color: #ef4444;
+}
+
+.dark .blog-content a:hover {
+  color: #f87171;
+}
+
+/* Horizontal Rule */
+.blog-content hr {
+  border: none !important;
+  border-top: 2px solid #e5e7eb !important;
+  margin: 2em 0;
+}
+
+.dark .blog-content hr {
+  border-top-color: #374151 !important;
+}
+
+/* Bold, Italic, Underline, Strike */
+.blog-content strong {
+  font-weight: 700 !important;
+  color: #111827;
+}
+
+.dark .blog-content strong {
+  color: #f9fafb;
+}
+
+.blog-content em {
+  font-style: italic !important;
+}
+
+.blog-content u {
+  text-decoration: underline !important;
+}
+
+.blog-content s {
+  text-decoration: line-through !important;
+  opacity: 0.7;
+}
+
+/* Images */
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1.5em auto;
+  display: block;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* Text alignment */
+.blog-content [style*="text-align: center"] {
+  text-align: center !important;
+}
+
+.blog-content [style*="text-align: right"] {
+  text-align: right !important;
+}
+
+.blog-content [style*="text-align: left"] {
+  text-align: left !important;
+}

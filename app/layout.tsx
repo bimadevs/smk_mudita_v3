@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Lexend, Noto_Sans } from "next/font/google"; // Import fonts
+import { Lexend, Noto_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import LayoutShell from "@/components/LayoutShell";
 
 const lexend = Lexend({
   variable: "--font-lexend",
@@ -51,11 +49,7 @@ export default function RootLayout({
       <body
         className={`${lexend.variable} ${notoSans.variable} font-body antialiased bg-background-light dark:bg-background-dark text-neutral-dark dark:text-gray-100 transition-colors duration-300`}
       >
-        <ThemeProvider>
-          <Navbar />
-          {children}
-          <Footer />
-        </ThemeProvider>
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );

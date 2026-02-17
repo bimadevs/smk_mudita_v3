@@ -1,65 +1,141 @@
-import { notFound } from 'next/navigation';
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getPostBySlug, getRelatedPosts } from '../data';
 
-interface BlogPostPageProps {
-    params: Promise<{
-        slug: string;
-    }>;
+interface BlogPost {
+    id: string;
+    title: string;
+    slug: string;
+    excerpt: string;
+    content: string;
+    category: string;
+    imageUrl: string | null;
+    publishedAt: string;
+    author: { name: string };
 }
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
-    const { slug } = await params;
-    const post = getPostBySlug(slug);
+export default function BlogPostPage() {
+    const { slug } = useParams<{ slug: string }>();
+    const [post, setPost] = useState<BlogPost | null>(null);
+    const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [notFound, setNotFound] = useState(false);
 
-    if (!post) {
-        notFound();
+    useEffect(() => {
+        async function fetchPost() {
+            try {
+                const res = await fetch(`/api/blog/${slug}`);
+                if (!res.ok) {
+                    setNotFound(true);
+                    return;
+                }
+                const data = await res.json();
+                setPost(data.post);
+                setRelatedPosts(data.relatedPosts || []);
+            } catch {
+                setNotFound(true);
+            } finally {
+                setLoading(false);
+            }
+        }
+        fetchPost();
+    }, [slug]);
+
+    const formatDate = (dateString: string) => {
+        return new Date(dateString).toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+        });
+    };
+
+    if (loading) {
+        return (
+            <main className="min-h-screen bg-background-light dark:bg-background-dark flex items-center justify-center">
+                <div className="w-10 h-10 border-3 border-primary border-t-transparent rounded-full animate-spin" />
+            </main>
+        );
     }
 
-    const relatedPosts = getRelatedPosts(post.slug, post.category);
+    if (notFound || !post) {
+        return (
+            <main className="min-h-screen bg-background-light dark:bg-background-dark flex flex-col items-center justify-center text-center px-4">
+                <h1 className="text-4xl font-bold text-[#181111] dark:text-white mb-4">Artikel Tidak Ditemukan</h1>
+                <p className="text-gray-600 dark:text-gray-400 mb-8">Artikel yang Anda cari mungkin telah dihapus atau tidak tersedia.</p>
+                <Link href="/blog" className="px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                    Kembali ke Blog
+                </Link>
+            </main>
+        );
+    }
 
     return (
         <main className="bg-background-light dark:bg-background-dark min-h-screen pb-20">
             {/* Hero Image & Title */}
-            <div className="relative w-full h-[50vh] min-h-[400px]">
-                <Image
-                    src={post.imageUrl}
-                    alt={post.title}
-                    fill
-                    className="object-cover"
-                    priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
-                <div className="absolute bottom-0 left-0 w-full p-6 lg:p-12">
-                    <div className="max-w-[1000px] mx-auto">
+            {post.imageUrl ? (
+                <div className="relative w-full h-[50vh] min-h-[400px]">
+                    <Image
+                        src={post.imageUrl}
+                        alt={post.title}
+                        fill
+                        className="object-cover"
+                        priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+                    <div className="absolute bottom-0 left-0 w-full p-6 lg:p-12">
+                        <div className="max-w-[1000px] mx-auto">
+                            <span className="bg-primary text-white text-sm font-bold px-3 py-1.5 rounded-md uppercase tracking-wide mb-4 inline-block">
+                                {post.category}
+                            </span>
+                            <h1 className="text-3xl lg:text-5xl font-black text-white leading-tight mb-4">
+                                {post.title}
+                            </h1>
+                            <div className="flex items-center gap-6 text-white/80 text-sm font-medium">
+                                <span className="flex items-center gap-2">
+                                    <span className="material-symbols-outlined text-[20px]">person</span>
+                                    {post.author.name}
+                                </span>
+                                <span className="flex items-center gap-2">
+                                    <span className="material-symbols-outlined text-[20px]">calendar_today</span>
+                                    {formatDate(post.publishedAt)}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ) : (
+                <div className="bg-white dark:bg-[#1e1e1e] border-b border-gray-100 dark:border-gray-800 py-16">
+                    <div className="max-w-[1000px] mx-auto px-6">
                         <span className="bg-primary text-white text-sm font-bold px-3 py-1.5 rounded-md uppercase tracking-wide mb-4 inline-block">
                             {post.category}
                         </span>
-                        <h1 className="text-3xl lg:text-5xl font-black text-white leading-tight mb-4">
+                        <h1 className="text-3xl lg:text-5xl font-black text-[#181111] dark:text-white leading-tight mb-4">
                             {post.title}
                         </h1>
-                        <div className="flex items-center gap-6 text-white/80 text-sm font-medium">
+                        <div className="flex items-center gap-6 text-gray-500 text-sm font-medium">
                             <span className="flex items-center gap-2">
                                 <span className="material-symbols-outlined text-[20px]">person</span>
-                                {post.author}
+                                {post.author.name}
                             </span>
                             <span className="flex items-center gap-2">
                                 <span className="material-symbols-outlined text-[20px]">calendar_today</span>
-                                {post.date}
+                                {formatDate(post.publishedAt)}
                             </span>
                         </div>
                     </div>
                 </div>
-            </div>
+            )}
 
             {/* Content */}
             <div className="max-w-[1000px] mx-auto px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12">
-                <article className="prose dark:prose-invert prose-lg max-w-none">
-                   <p className="lead text-xl text-gray-600 dark:text-gray-300 font-medium mb-8 border-l-4 border-primary pl-4 italic">
-                       {post.excerpt}
-                   </p>
-                   <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                <article className="max-w-none">
+                    <p className="lead text-xl text-gray-600 dark:text-gray-300 font-medium mb-8 border-l-4 border-primary pl-4 italic">
+                        {post.excerpt}
+                    </p>
+                    <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
                 </article>
 
                 {/* Sidebar */}
@@ -98,12 +174,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                                 <Link key={related.id} href={`/blog/${related.slug}`} className="group">
                                     <div className="rounded-xl overflow-hidden bg-gray-50 dark:bg-gray-800 shadow-sm hover:shadow-md transition-all">
                                         <div className="relative w-full aspect-video">
-                                            <Image
-                                                src={related.imageUrl}
-                                                alt={related.title}
-                                                fill
-                                                className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                            />
+                                            {related.imageUrl ? (
+                                                <Image
+                                                    src={related.imageUrl}
+                                                    alt={related.title}
+                                                    fill
+                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                                                    <span className="text-gray-400 text-2xl">📄</span>
+                                                </div>
+                                            )}
                                         </div>
                                         <div className="p-4">
                                             <span className="text-xs font-bold text-primary mb-2 block">{related.category}</span>
